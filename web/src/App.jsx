@@ -21,6 +21,7 @@ import AdminLayout from './pages/admin/AdminLayout';
 import AdminUsers from './pages/admin/Users';
 import AdminRoles from './pages/admin/Roles';
 import AdminWorkflow from './pages/admin/WorkflowAdmin';
+import AdminQc from './pages/admin/QcChecklist';
 import AdminAudit from './pages/admin/Audit';
 import AdminErrors from './pages/admin/Errors';
 
@@ -65,6 +66,7 @@ export default function App() {
                 <Route path="roles" element={<AdminRoles />} />
                 <Route path="workflow" element={<AdminWorkflow />} />
                 <Route path="pricing" element={<AdminPricing />} />
+                <Route path="qc" element={<AdminQc />} />
                 <Route path="audit" element={<AdminAudit />} />
                 <Route path="errors" element={<AdminErrors />} />
               </Route>

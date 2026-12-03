@@ -18,3 +18,11 @@ back_office, qc), tables `qc_checklist_items` (admin-editable) and `qc_inspectio
 `job_files.qc_inspection_id` for photos, storage/insert policies letting `qc.inspect` attach `qc` photos.
 
 **Limits:** the first load needs a connection; a user must have signed in online once on the device.
+
+**Back office views:** the job's Activity tab lists QC inspections (result, inspector, weight vs the target
+weight, unticked items, notes, photos); Admin -> QC checklist edits the checklist.
+
+**Tested:** all migrations apply on a clean Postgres 16 with a Supabase auth/storage stub, and
+`submit_qc_inspection` was exercised as a QC user and a non-QC user (pass/fail rules, wrong stage, retry with the
+same client id, milestone set/cleared, direct insert blocked, photo linking). Build with
+`VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` set; without them the bundle is just the "not configured" screen.
