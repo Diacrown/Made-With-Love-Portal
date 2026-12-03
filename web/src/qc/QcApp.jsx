@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { useToast } from '../components/ui';
 import { mapError } from '../lib/errors';
@@ -50,8 +50,8 @@ function Shell({ title, back, children }) {
       </header>
       <main className="qc-main">{children}</main>
       <nav className="qc-nav">
-        <Link to="/qc">Jobs</Link>
-        <Link to="/qc/outbox">Outbox</Link>
+        <NavLink to="/qc" end>Jobs</NavLink>
+        <NavLink to="/qc/outbox">Outbox</NavLink>
         <Link to="/">Portal</Link>
         <button onClick={() => signOut()}>Sign out</button>
       </nav>
