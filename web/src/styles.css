@@ -441,3 +441,4 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); }
 @media (max-width: 760px) { .tabs { padding: 10px 12px 0; } .page-head h1 { font-size: 24px; } .login-side h1 { font-size: 30px; } }
 img.logo { display: block; object-fit: cover; padding: 0; background: none; }
 .login-side img.logo { background: none; box-shadow: 0 10px 30px -10px rgba(0,0,0,.35); outline: 2px solid rgba(255,255,255,.5); }
+img.logo { box-shadow: 0 6px 18px -6px rgba(23,20,43,.6); }

@@ -1,7 +1,7 @@
 // App-shell service worker. Same-origin GETs are cached as they are used (hashed build files never change),
 // page navigations fall back to the cached index.html. API calls to Supabase are never touched here:
 // the QC app keeps its own data in IndexedDB.
-const CACHE = 'mwl-shell-v2';
+const CACHE = 'mwl-shell-v3';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/favicon.svg', '/logo.svg', '/manifest.webmanifest', '/apple-touch-icon.png', '/icon-192.png'])).then(() => self.skipWaiting()));
