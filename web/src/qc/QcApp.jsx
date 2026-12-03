@@ -5,6 +5,7 @@ import { useToast } from '../components/ui';
 import { mapError } from '../lib/errors';
 import { flush, loadChecklist, loadQueue, queueInspection, retryItem, startAutoSync } from './sync';
 import { outboxAll, outboxDelete } from './store';
+import { compressPhoto } from './photo';
 import './qc.css';
 
 function useOnline() {
@@ -150,7 +151,7 @@ function Inspect() {
       <label className="qc-btn ghost file">
         📷 Add photo
         <input type="file" accept="image/*" capture="environment" multiple hidden
-          onChange={(e) => { setPhotos([...photos, ...Array.from(e.target.files)]); e.target.value = ''; }} />
+          onChange={async (e) => { const picked = Array.from(e.target.files); e.target.value = ''; const small = await Promise.all(picked.map(compressPhoto)); setPhotos((p) => [...p, ...small]); }} />
       </label>
       <div className="qc-thumbs">
         {photos.map((f, n) => (
