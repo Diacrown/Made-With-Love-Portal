@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#231a3d"/><stop offset="1" stop-color="#0b0814"/></linearGradient>
+    <linearGradient id="rg" x1="110" y1="110" x2="400" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe3d1"/><stop offset=".45" stop-color="#f4ab90"/><stop offset=".75" stop-color="#e0399b"/><stop offset="1" stop-color="#9b7bff"/></linearGradient>
+    <radialGradient id="glow" cx="256" cy="250" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e0399b" stop-opacity=".22"/><stop offset="1" stop-color="#e0399b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <g fill="none" stroke="url(#rg)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 400 L122 240 C90 202 98 142 148 126 C190 112 230 132 256 170 C282 132 322 112 364 126 C414 142 422 202 390 240 Z" fill="url(#rg)" fill-opacity=".08"/>
+    <path d="M122 240 H390"/>
+    <path d="M148 126 L190 240 L256 400 L322 240 L364 126"/>
+    <path d="M190 240 L256 170 L322 240"/>
+  </g>
+  <path transform="translate(404 112)" d="M0-30 C3-7 7-3 30 0 C7 3 3 7 0 30 C-3 7 -7 3 -30 0 C-7-3 -3-7 0-30Z" fill="#ffe3d1"/>
+  <path transform="translate(112 382) scale(.45)" d="M0-30 C3-7 7-3 30 0 C7 3 3 7 0 30 C-3 7 -7 3 -30 0 C-7-3 -3-7 0-30Z" fill="#f4ab90" opacity=".8"/>
+</svg>

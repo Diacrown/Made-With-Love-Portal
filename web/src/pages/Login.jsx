@@ -50,7 +50,7 @@ export default function Login() {
   return (
     <div className="login-wrap">
       <div className="login-side">
-        <div className="brand big"><span className="logo" aria-hidden="true">W</span><div><b>Made With Love</b><small>Mock front end · live Supabase back end</small></div></div>
+        <div className="brand big"><img className="logo" src="/logo.svg" alt="" aria-hidden="true" /><div><b>Made With Love</b><small>Mock front end · live Supabase back end</small></div></div>
         <span className="mock-tag">MOCK FRONT END</span>
         <h1>One portal for every office.</h1>
         <p>Jobs, CAD, approvals, production and QC across Diamantra, World Shiner, Diacrown and Diamore. What you see depends on your role and office.</p>

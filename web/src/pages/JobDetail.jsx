@@ -9,6 +9,7 @@ import { checklistFor, movesFor, statusOptions } from '../lib/workflow';
 import { Card, Empty, ErrorScreen, Loading, PageHead, Pill, StagePill, useAction } from '../components/ui';
 import JobSpec from '../components/JobSpec';
 import CadTab from '../components/CadTab';
+import QcHistory from '../components/QcHistory';
 import { JobQuotes } from './Quotes';
 
 const one = (x) => (Array.isArray(x) ? x[0] ?? null : x ?? null);
@@ -229,6 +230,7 @@ export default function JobDetail() {
           </ul>
         </Card>
       )}
+      {tab === 'activity' && <QcHistory jobId={job.id} targetWeight={job.target_metal_weight} />}
     </>
   );
 }

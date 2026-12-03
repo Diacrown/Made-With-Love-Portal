@@ -34,9 +34,17 @@ export function AuthProvider({ children }) {
       setProfile(p);
       setAccess(a ?? []);
       setLoadError(null);
+      try { localStorage.setItem(`mwl-access-${userId}`, JSON.stringify({ p, a })); } catch { /* storage full or blocked */ }
     } catch (e) {
-      setLoadError(e);
-      setAccess([]);
+      // Offline (field app): fall back to the access this user had the last time they were online.
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(`mwl-access-${userId}`)); } catch { /* ignore */ }
+      if (cached && !navigator.onLine) {
+        setProfile(cached.p); setAccess(cached.a ?? []); setLoadError(null);
+      } else {
+        setLoadError(e);
+        setAccess([]);
+      }
     }
   }, [userId]);
 

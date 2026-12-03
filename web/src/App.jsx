@@ -3,6 +3,7 @@ import { configError } from './lib/supabase';
 import { AuthProvider } from './auth/AuthProvider';
 import { RequireAuth, RequirePerm } from './components/Layout';
 import { ErrorBoundary, ErrorScreen, ToastProvider } from './components/ui';
+import QcApp from './qc/QcApp';
 import Login from './pages/Login';
 import Overview from './pages/Overview';
 import Jobs from './pages/Jobs';
@@ -20,6 +21,7 @@ import AdminLayout from './pages/admin/AdminLayout';
 import AdminUsers from './pages/admin/Users';
 import AdminRoles from './pages/admin/Roles';
 import AdminWorkflow from './pages/admin/WorkflowAdmin';
+import AdminQc from './pages/admin/QcChecklist';
 import AdminAudit from './pages/admin/Audit';
 import AdminErrors from './pages/admin/Errors';
 
@@ -42,6 +44,9 @@ export default function App() {
         <AuthProvider>
           <Routes>
             <Route path="/login" element={<Login />} />
+            <Route element={<RequireAuth bare />}>
+              <Route path="qc/*" element={<QcApp />} />
+            </Route>
             <Route element={<RequireAuth />}>
               <Route index element={<Overview />} />
               <Route path="jobs" element={<RequirePerm perm="job.read"><Jobs /></RequirePerm>} />
@@ -61,6 +66,7 @@ export default function App() {
                 <Route path="roles" element={<AdminRoles />} />
                 <Route path="workflow" element={<AdminWorkflow />} />
                 <Route path="pricing" element={<AdminPricing />} />
+                <Route path="qc" element={<AdminQc />} />
                 <Route path="audit" element={<AdminAudit />} />
                 <Route path="errors" element={<AdminErrors />} />
               </Route>
