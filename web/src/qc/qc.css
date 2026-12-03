@@ -59,3 +59,4 @@ a.qc-card::after { content: "›"; position: absolute; right: 16px; top: 50%; tr
 .qc-actions { bottom: 84px; }
 .qc-checks input[type="checkbox"] { accent-color: var(--good); }
 .qc-main { padding-bottom: 24px; }
+img.qc-logo { display: block; width: 34px; height: 34px; border-radius: 10px; background: none; outline: 2px solid rgba(255,255,255,.55); }

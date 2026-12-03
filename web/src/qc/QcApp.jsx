@@ -42,7 +42,7 @@ function Shell({ title, back, children }) {
   return (
     <div className="qc">
       <header className="qc-bar">
-        {back ? <Link to={back} className="qc-back" aria-label="Back">‹</Link> : <span className="qc-logo">W</span>}
+        {back ? <Link to={back} className="qc-back" aria-label="Back">‹</Link> : <img className="qc-logo" src="/logo.svg" alt="Made With Love" />}
         <h1>{title}</h1>
         <Link to="/qc/outbox" className={`qc-chip ${online ? (pending ? 'warn' : 'good') : 'bad'}`}>
           {online ? (pending ? `${pending} to send` : 'Online') : `Offline${pending ? ` · ${pending}` : ''}`}

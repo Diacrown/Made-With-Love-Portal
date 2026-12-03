@@ -71,7 +71,7 @@ function Shell() {
         <NavLink to="/backend">see the back end</NavLink>
       </div>
       <header className="topbar">
-        <div className="brand"><span className="logo" aria-hidden="true">W</span><div><b>Made With Love · Mock Front End</b><small>Live Supabase back end</small></div></div>
+        <div className="brand"><img className="logo" src="/logo.svg" alt="" aria-hidden="true" /><div><b>Made With Love · Mock Front End</b><small>Live Supabase back end</small></div></div>
         <div className="who">
           <div className="who-text">
             <b>{profile?.full_name || profile?.email}</b>
