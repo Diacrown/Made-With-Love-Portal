@@ -16,6 +16,7 @@ function Tabs() {
   const tabs = [
     ['/', 'overview', 'Overview'],
     ['/jobs', 'jobs', 'Jobs'],
+    ...(can('qc.inspect') ? [['/qc', 'qc', 'QC app']] : []),
     ['/customers', 'customers', 'Customers'],
     ...(can('quote.read') ? [['/quotes', 'quotes', 'Quotes']] : []),
     ['/workflow', 'workflow', 'How jobs move'],
@@ -90,7 +91,7 @@ function Shell() {
 }
 
 /** Only signed-in, active users with at least one role get past here. */
-export function RequireAuth() {
+export function RequireAuth({ bare = false }) {
   const { session, profile, access, loadError, signOut } = useAuth();
   const location = useLocation();
   if (session === undefined) return <div className="center"><Loading label="Checking session" /></div>;
@@ -112,6 +113,7 @@ export function RequireAuth() {
       </div>
     );
   }
+  if (bare) return <Outlet />;
   return <RefDataProvider><Shell /></RefDataProvider>;
 }
 

@@ -3,6 +3,7 @@ import { configError } from './lib/supabase';
 import { AuthProvider } from './auth/AuthProvider';
 import { RequireAuth, RequirePerm } from './components/Layout';
 import { ErrorBoundary, ErrorScreen, ToastProvider } from './components/ui';
+import QcApp from './qc/QcApp';
 import Login from './pages/Login';
 import Overview from './pages/Overview';
 import Jobs from './pages/Jobs';
@@ -42,6 +43,9 @@ export default function App() {
         <AuthProvider>
           <Routes>
             <Route path="/login" element={<Login />} />
+            <Route element={<RequireAuth bare />}>
+              <Route path="qc/*" element={<QcApp />} />
+            </Route>
             <Route element={<RequireAuth />}>
               <Route index element={<Overview />} />
               <Route path="jobs" element={<RequirePerm perm="job.read"><Jobs /></RequirePerm>} />
